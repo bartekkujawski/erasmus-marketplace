@@ -1,0 +1,16 @@
+<nav>
+  <a routerLink="/" class="brand">Erasmus Marketplace</a>
+  <div class="links">
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/my-listings">My listings</a>
+      <span class="name">{{ auth.userName() }}</span>
+      <button type="button" (click)="logout()">Log out</button>
+    } @else {
+      <a routerLink="/login">Log in</a>
+      <a routerLink="/register">Register</a>
+    }
+  </div>
+</nav>
+<main>
+  <router-outlet />
+</main>
