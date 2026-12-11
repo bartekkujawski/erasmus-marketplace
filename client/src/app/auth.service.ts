@@ -41,4 +41,8 @@ export class AuthService {
     localStorage.removeItem('name');
     this.userName.set(null);
   }
+
+  getToken(): string | null {
+    return localStorage.getItem('token');
+  }
 }

@@ -10,10 +10,6 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     res.status(400).json({ error: { code: 'BAD_REQUEST', message: 'Invalid JSON' } });
     return;
   }
-  if (err.code === 11000) {
-    res.status(409).json({ error: { code: 'CONFLICT', message: 'Already exists' } });
-    return;
-  }
   console.error(err);
   res.status(500).json({ error: { code: 'SERVER_ERROR', message: 'Something went wrong' } });
 };
